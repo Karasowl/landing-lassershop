@@ -56,13 +56,13 @@ export default function LandingLassershop() {
   const precioPorUnidad = calcularPrecio(cantidad);
   // REMOVE the second handleSliderChange definition and update all slider onChange references to use this single definition.
   return (
-    <div className="bg-gray-900 text-white min-h-screen flex flex-col">
+    <div className="bg-gray-900 text-white min-h-screen flex flex-col w-full max-w-[100vw] overflow-x-hidden">
       {/* --- Navigation Header --- */}
       <nav className="sticky top-0 z-50 bg-gray-900/95 backdrop-blur shadow-md w-full">
-        <div className="max-w-6xl mx-auto flex items-center justify-between pl-1 pr-4 py-3">
-          {/* Logo movido más a la izquierda */}
-          <div className="flex items-center flex-shrink-0 -ml-4">
-            <img src="/img/logo1.png" alt="LasserShop Logo" className="h-20 w-auto max-h-20" />
+        <div className="max-w-6xl mx-auto flex items-center justify-between pl-0 sm:pl-1 pr-2 sm:pr-4 py-2 sm:py-3">
+          {/* Logo ajustado para móvil */}
+          <div className="flex items-center flex-shrink-0 ml-1 sm:-ml-4">
+            <img src="/img/logo1.png" alt="LasserShop Logo" className="h-16 sm:h-20 w-auto max-w-[140px] sm:max-w-none" />
           </div>
           
           {/* Menú de navegación centrado */}
@@ -194,18 +194,18 @@ export default function LandingLassershop() {
             </div>
         </section>
         {/* --- Materials Section with Tabs --- */}
-        <section id="materiales" className="py-20 px-2 sm:px-4">
+        <section id="materiales" className="py-20 px-2 sm:px-4 overflow-hidden">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
               <h2 className="text-3xl md:text-4xl font-bold mb-3">Productos que podemos fabricar y vender</h2>
               <p className="text-lg text-gray-400">Ofrecemos una variedad de productos personalizados para empresas y revendedores. Consulta por acrílicos, llaveros, etiquetas, soportes y más.</p>
             </div>
             {/* Tabs */}
-            <div className="flex justify-center mb-8">
+            <div className="flex flex-wrap justify-center mb-8 gap-2">
               {['Acrílicos', 'Llaveros y Accesorios', 'Etiquetas', 'Soportes'].map((tab, idx) => (
                 <button
                   key={tab}
-                  className={`px-4 py-2 mx-1 rounded-t-lg font-semibold focus:outline-none transition-colors duration-200 ${selectedTab === idx ? 'bg-yellow-500 text-gray-900' : 'bg-gray-800 text-white hover:bg-yellow-700'}`}
+                  className={`px-3 py-2 rounded-t-lg font-semibold focus:outline-none transition-colors duration-200 text-sm sm:text-base ${selectedTab === idx ? 'bg-yellow-500 text-gray-900' : 'bg-gray-800 text-white hover:bg-yellow-700'}`}
                   onClick={() => setSelectedTab(idx)}
                 >
                   {tab}
@@ -216,20 +216,20 @@ export default function LandingLassershop() {
             <div>
               {selectedTab === 0 && (
                 <div className="flex justify-center w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 place-items-center w-auto justify-center mx-auto">
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 w-full max-w-5xl mx-auto">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/acrilico.png" alt="Acrílicos" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Acrílicos</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/acrilicoletras.png" alt="Acrílicos Display" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Displays y Porta Precios</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/acrilicotoalla.png" alt="Acrílicos Trofeos" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
@@ -240,14 +240,14 @@ export default function LandingLassershop() {
               )}
               {selectedTab === 1 && (
                 <div className="flex justify-center w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 place-items-center w-auto justify-center mx-auto">
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 lg:gap-8 w-full max-w-5xl mx-auto">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/llaveros.webp" alt="Llaveros" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Llaveros</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/llaveros3.webp" alt="Llaveros Personalizados" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
@@ -258,26 +258,26 @@ export default function LandingLassershop() {
               )}
               {selectedTab === 2 && (
                 <div className="flex justify-center w-full">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 place-items-center w-auto justify-center mx-auto">
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 w-full max-w-5xl mx-auto">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/etiquetas.webp" alt="Etiquetas" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Etiquetas</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/etiquetas1.webp" alt="Etiquetas Adhesivas" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Etiquetas Adhesivas</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/etiquetas2.jpg" alt="Etiquetas Personalizadas" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
                       <span className="bg-yellow-500 text-white font-bold text-lg py-3 px-4 text-center">Etiquetas Personalizadas</span>
                     </div>
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/etiquetas3.jpg" alt="Etiquetas Promocionales" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
@@ -288,8 +288,8 @@ export default function LandingLassershop() {
               )}
               {selectedTab === 3 && (
                 <div className="flex justify-center w-full">
-                  <div className="flex justify-center">
-                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-64 h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
+                  <div className="w-full max-w-5xl mx-auto flex justify-center">
+                    <div className="bg-white rounded-2xl overflow-hidden group relative shadow-lg w-full max-w-xs mx-auto h-72 sm:h-80 flex flex-col hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
                       <div className="flex-1 flex items-center justify-center p-4">
                         <img src="/img/soportes.webp" alt="Soportes" className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-300"/>
                       </div>
@@ -397,15 +397,15 @@ export default function LandingLassershop() {
           </div>
         </section>
 
-        <section id="imagenes" className="py-12 bg-gray-900 text-white">
-          <div className="max-w-5xl mx-auto px-4">
-            <h2 className="text-3xl font-bold text-center mb-8 text-yellow-400">Ejemplos de nuestros trabajos</h2>
+        <section id="imagenes" className="py-8 sm:py-12 bg-gray-900 text-white overflow-hidden">
+          <div className="max-w-full sm:max-w-5xl mx-auto px-1 sm:px-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-center mb-6 sm:mb-8 text-yellow-400">Ejemplos de nuestros trabajos</h2>
             {/* Tabs for services */}
-            <div className="flex justify-center mb-8">
+            <div className="flex flex-wrap justify-center mb-6 sm:mb-8 gap-1 sm:gap-2">
               {["Corte y Grabado Láser", "Impresión en 3D", "Impresión UV", "Tecnología Láser para Cada Superficie"].map((tab, idx) => (
                 <button
                   key={tab}
-                  className={`px-4 py-2 mx-1 rounded-t-lg font-semibold focus:outline-none transition-colors duration-200 ${selectedTab === idx ? 'bg-yellow-400 text-gray-900' : 'bg-gray-800 text-white hover:bg-yellow-700'}`}
+                  className={`px-2 sm:px-3 py-1 sm:py-2 rounded-t-lg font-semibold focus:outline-none transition-colors duration-200 text-xs sm:text-sm md:text-base ${selectedTab === idx ? 'bg-yellow-400 text-gray-900' : 'bg-gray-800 text-white hover:bg-yellow-700'}`}
                   onClick={() => setSelectedTab(idx)}
                 >
                   {tab}
@@ -415,65 +415,65 @@ export default function LandingLassershop() {
             {/* Tab content */}
             <div>
               {selectedTab === 0 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                   <div className="flex flex-col items-center">
-                    <img src="/img/2.png" alt="Vasos personalizados LasserShop" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/2.png" alt="Vasos personalizados LasserShop" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/3.png" alt="Botellas grabadas con estilo" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/3.png" alt="Botellas grabadas con estilo" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/5.png" alt="Lapiceras grabadas para regalos corporativos" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/5.png" alt="Lapiceras grabadas para regalos corporativos" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                 </div>
               )}
               {selectedTab === 1 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                   <div className="flex flex-col items-center">
-                    <img src="/img/ednegro.png" alt="Prototipos 3D" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/ednegro.png" alt="Prototipos 3D" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"> y piezas 3D</span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/impresion3d.png" alt="Pieza personalizada 3D" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/impresion3d.png" alt="Pieza personalizada 3D" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/logosnegros.png" alt="Soluciones a medida 3D" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/logosnegros.png" alt="Soluciones a medida 3D" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                 </div>
               )}
               {selectedTab === 2 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                   <div className="flex flex-col items-center">
-                    <img src="/img/plumasblancas.png" alt="Impresión UV sobre rígidos" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/plumasblancas.png" alt="Impresión UV sobre rígidos" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/maquinauv.png" alt="Impresión UV sobre flexibles" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/maquinauv.png" alt="Impresión UV sobre flexibles" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/plumasamarillas2.png" alt="Calidad fotográfica UV" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/plumasamarillas2.png" alt="Calidad fotográfica UV" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                 </div>
               )}
               {selectedTab === 3 && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 lg:gap-6">
                   <div className="flex flex-col items-center">
-                    <img src="/img/13.png" alt="Acrílicos de colores" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/13.png" alt="Acrílicos de colores" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/14.png" alt="Llaveros y accesorios" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/14.png" alt="Llaveros y accesorios" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                   <div className="flex flex-col items-center">
-                    <img src="/img/12.png" alt="Etiquetas" className="rounded-lg shadow-lg mb-4 w-80 h-64 object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
+                    <img src="/img/12.png" alt="Etiquetas" className="rounded-lg shadow-lg mb-3 sm:mb-4 w-full max-w-[260px] sm:max-w-xs h-auto object-contain hover:scale-105 hover:shadow-xl transition-all duration-300 cursor-pointer" />
                     <span className="text-sm text-white"></span>
                   </div>
                 </div>
