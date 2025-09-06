@@ -18,10 +18,10 @@ export default function PoliticaPrivacidad() {
           </div>
           <ul className="flex flex-wrap gap-2 md:gap-8 text-sm md:text-base font-semibold">
             <li><Link href="/" className="hover:text-yellow-400 transition-colors">Inicio</Link></li>
-            <li><a href="/#caracteristicas" className="hover:text-yellow-400 transition-colors">Características</a></li>
-            <li><a href="/#materiales" className="hover:text-yellow-400 transition-colors">Materiales</a></li>
-            <li><a href="/#precios" className="hover:text-yellow-400 transition-colors">Cantidades</a></li>
-            <li><a href="/#imagenes" className="hover:text-yellow-400 transition-colors">Ejemplos</a></li>
+            <li><Link href="/#caracteristicas" className="hover:text-yellow-400 transition-colors">Características</Link></li>
+            <li><Link href="/#materiales" className="hover:text-yellow-400 transition-colors">Materiales</Link></li>
+            <li><Link href="/#precios" className="hover:text-yellow-400 transition-colors">Cantidades</Link></li>
+            <li><Link href="/#imagenes" className="hover:text-yellow-400 transition-colors">Ejemplos</Link></li>
           </ul>
         </div>
       </header>
